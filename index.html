@@ -244,7 +244,7 @@
         <div class="bg-white w-full max-w-sm rounded-3xl p-6 md:p-8 shadow-2xl text-center border border-slate-100 animate-fade-in-up">
             <div class="w-16 h-16 bg-blue-50 text-[#004098] rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm"><i class="fa-solid fa-lock"></i></div>
             <h3 id="guidebook-lock-title" class="text-xl font-bold text-slate-800 mb-1">보안 접속 인증</h3>
-            <p class="text-xs text-slate-500 mb-6 leading-relaxed">본 가이드북은 저작권·무단도용 방지를 위해<br>출발 2주 전까지 비밀번호 인증이 필요합니다.<br>
+            <p class="text-xs text-slate-500 mb-6 leading-relaxed">본 가이드북은 저작권·무단도용 방지를 위해 출발 2주 전까지 비밀번호 인증이 필요합니다.<br>
                 <span class="text-xs font-bold text-[#004098] mt-1 block">💡 힌트: 출발일 MM월DD일 → MMDD (예: 01월01일 → 0101)</span>
             </p>
             <div class="space-y-3">
@@ -657,7 +657,7 @@
                 <div class="p-6 md:p-8 grid md:grid-cols-2 gap-6">
                     <div>
                         <h3 class="text-xl font-bold text-slate-800 font-title mb-2">여수노블호텔</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">전라남도 여수시 돌산읍 강남해안로 93<br>1박</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">전라남도 여수시 돌산읍 강남해안로 93 · 1박</p>
                         <ul class="mt-4 text-sm text-slate-600 space-y-1.5">
                             <li><i class="fa-solid fa-location-dot text-indigo-500 w-4"></i> 돌산읍 강남해안로 93</li>
                             <li><i class="fa-solid fa-phone text-indigo-500 w-4"></i> 061-643-8300</li>
@@ -773,6 +773,7 @@
                         <i class="fa-solid fa-cloud-sun text-blue-500 shrink-0"></i>
                         <span>여수 5일 날씨 예보</span>
                     </h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 leading-relaxed mb-3">※ 현재 표시는 오늘 기준 예보이며, 출발 7일 전부터 행사 기간 날씨로 바뀝니다.</p>
                     <div id="weather-container" class="weather-grid">
                         <div class="text-sm text-slate-500 py-4 col-span-5 text-center">날씨 정보를 불러오는 중입니다...</div>
                     </div>
@@ -912,9 +913,9 @@
                         </td>
                         <td class="print-col-meal">
                             <div class="print-meal-wrapper">
-                                <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">해장국<span class="print-meal-sub">갈치조림</span></div></div>
+                                <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">해장국·갈치조림</div></div>
                                 <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">꼬막정식</div></div>
-                                <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">안동간고등어<span class="print-meal-sub">안동찜닭</span></div></div>
+                                <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">안동간고등어·안동찜닭</div></div>
                             </div>
                         </td>
                     </tr>
@@ -1153,7 +1154,14 @@
             if(!container) return;
             try {
                 const lat = 34.7604, lon = 127.6622;
-                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Seoul&forecast_days=5`);
+                const today = getGuidebookToday();
+                const daysUntilStart = ymdDiffDays(EVENT_START, today);
+                const useEventWindow = daysUntilStart <= 7 && today <= EVENT_END;
+                const base = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia/Seoul`;
+                const url = useEventWindow
+                    ? `${base}&start_date=${EVENT_START}&end_date=${EVENT_END}`
+                    : `${base}&forecast_days=5`;
+                const res = await fetch(url);
                 const data = await res.json();
                 const weatherCodes = {
                     0: ['☀️', '맑음'], 1: ['🌤️', '맑음'], 2: ['⛅', '구름'], 3: ['☁️', '흐림'],
@@ -1165,7 +1173,7 @@
                     95: ['⛈️', '뇌우'], 96: ['⛈️', '우박'], 99: ['⛈️', '우박']
                 };
                 let html = '';
-                const days = Math.min(5, data.daily.time.length);
+                const days = data.daily?.time?.length || 0;
                 for (let i = 0; i < days; i++) {
                     const dateObj = new Date(data.daily.time[i] + 'T12:00:00');
                     const dayName = ['일','월','화','수','목','금','토'][dateObj.getDay()];
@@ -1186,7 +1194,7 @@
                         </p>
                     </div>`;
                 }
-                container.innerHTML = html;
+                container.innerHTML = html || '<p class="text-sm text-slate-500 col-span-5 text-center">날씨 정보가 없습니다.</p>';
             } catch (e) {
                 container.innerHTML = '<p class="text-sm text-red-500 col-span-5 text-center">날씨 정보를 불러오지 못했습니다.</p>';
             }
