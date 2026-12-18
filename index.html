@@ -155,36 +155,45 @@
             .print-table thead { display: table-header-group; }
             .print-table tbody { height: 100%; }
             .print-table th, .print-table td {
-                border: 1.5px solid #1e293b; padding: 16px 16px; vertical-align: top;
+                border: 1.5px solid #1e293b; padding: 14px 15px; vertical-align: top;
                 page-break-inside: avoid; word-break: keep-all;
             }
             .print-table th {
                 background-color: #f8fafc !important; color: #1e293b; font-weight: 800;
-                text-align: center; font-size: 15.5px; padding: 12px;
+                text-align: center; font-size: 15.5px; padding: 11px;
             }
             .print-table tr { page-break-inside: avoid; }
-            .print-table tbody tr { height: 50%; }
+            /* 1일차(호텔 포함) 비율을 조금 더 주고, 셀 안을 끝까지 채움 */
+            .print-table tbody tr.print-row-day1 { height: 53%; }
+            .print-table tbody tr.print-row-day2 { height: 47%; }
             .print-col-date {
                 width: 14%; text-align: center; font-weight: 800;
                 vertical-align: middle; background-color: #f8fafc !important; font-size: 16px; line-height: 1.5;
             }
-            .print-col-desc { width: 68%; height: 100%; }
+            .print-col-desc { width: 68%; height: 100%; position: relative; padding: 0 !important; }
             .print-col-meal { width: 18%; text-align: center; vertical-align: middle; }
             .print-day-body {
-                display: flex; flex-direction: column; justify-content: space-between;
-                min-height: 100%; height: 100%; box-sizing: border-box;
+                position: absolute; top: 13px; right: 14px; bottom: 12px; left: 14px;
+                display: flex; flex-direction: column;
+                box-sizing: border-box;
             }
-            .print-day-body .print-desc-list { flex: 1 1 auto; justify-content: space-evenly; }
+            .print-day-body .print-time-flow { flex-shrink: 0; margin-bottom: 4px; }
+            .print-day-body .print-desc-list {
+                flex: 1 1 auto; justify-content: space-evenly; gap: 0; margin: 0;
+            }
+            .print-hotel-block {
+                flex-shrink: 0; margin-top: auto; padding-top: 4px;
+            }
             .print-day-divider td { border-top: 2.5px solid #1e293b !important; }
             .print-time-flow {
-                margin-bottom: 10px; font-weight: 600; font-size: 15.5px; line-height: 1.55;
+                margin-bottom: 8px; font-weight: 600; font-size: 15.5px; line-height: 1.55;
                 word-break: keep-all;
             }
             .print-time-tag { display: inline-block; color: #004098; font-weight: 800; margin-right: 6px; font-size: 15.5px; }
             .print-highlight { font-weight: 800; color: #0f172a; }
             .print-desc-list {
-                list-style: none; margin: 4px 0 0 0; padding-left: 4px; font-size: 15.5px;
-                display: flex; flex-direction: column; gap: 9px;
+                list-style: none; margin: 0; padding-left: 4px; font-size: 15.5px;
+                display: flex; flex-direction: column; gap: 8px;
             }
             .print-desc-list li {
                 position: relative; padding-left: 16px; margin-bottom: 0; line-height: 1.55;
@@ -193,8 +202,8 @@
             .print-desc-list li::before {
                 content: '■'; font-size: 10px; position: absolute; left: 0; top: 6px; color: #004098;
             }
-            .print-hotel-divider { border: 0; border-top: 1.5px dashed #94a3b8; margin: 14px 0 10px 0; }
-            .print-hotel-info { font-size: 15px; color: #0f172a; font-weight: 800; word-break: keep-all; line-height: 1.5; }
+            .print-hotel-divider { border: 0; border-top: 1.5px dashed #94a3b8; margin: 0 0 8px 0; }
+            .print-hotel-info { font-size: 15px; color: #0f172a; font-weight: 800; word-break: keep-all; line-height: 1.45; }
             .print-hotel-info i { color: #004098; margin-right: 6px; }
             .print-meal-wrapper {
                 display: flex; flex-direction: column; gap: 18px; justify-content: center;
@@ -883,7 +892,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="print-day-divider">
+                    <tr class="print-day-divider print-row-day1">
                         <td class="print-col-date"><strong>1일차</strong><br>4/10 (토)</td>
                         <td class="print-col-desc">
                             <div class="print-day-body">
@@ -896,7 +905,7 @@
                                     <li><span class="print-highlight">여수 야경투어</span> (유람선 또는 버스)</li>
                                     <li>석식 <span class="print-highlight">한정식</span> · 숙소 체크인</li>
                                 </ul>
-                                <div>
+                                <div class="print-hotel-block">
                                     <hr class="print-hotel-divider">
                                     <div class="print-hotel-info"><i class="fa-solid fa-bed"></i> <strong>호텔명 : 여수노블호텔</strong><br>돌산읍 강남해안로 93 · 061-643-8300</div>
                                 </div>
@@ -910,7 +919,7 @@
                             </div>
                         </td>
                     </tr>
-                    <tr class="print-day-divider">
+                    <tr class="print-day-divider print-row-day2">
                         <td class="print-col-date"><strong>2일차</strong><br>4/11 (일)</td>
                         <td class="print-col-desc">
                             <div class="print-day-body">
