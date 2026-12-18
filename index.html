@@ -118,7 +118,7 @@
                 font-family: 'Noto Sans KR', sans-serif; background: #fff !important;
                 margin: 0 !important; padding: 0 !important;
             }
-            /* print-layout-v20261218c · 1일차 6.5 : 2일차 3.5 + 시니어 대형 글씨 */
+            /* print-layout-v20261218e · 줄간격 동일 + 1일차 내용밀착, 남는 공백은 2일차 하단 */
             .print-page-container {
                 width: 100%; margin: 0; padding: 0;
                 height: 277mm;
@@ -155,7 +155,7 @@
             .print-table thead { display: table-header-group; }
             .print-table tbody { height: 100%; }
             .print-table th, .print-table td {
-                border: 1.5px solid #1e293b; padding: 11px 12px; vertical-align: top;
+                border: 1.5px solid #1e293b; padding: 12px 14px; vertical-align: top !important;
                 page-break-inside: avoid; word-break: keep-all;
             }
             .print-table th {
@@ -163,34 +163,33 @@
                 text-align: center; font-size: 16.5px; padding: 9px;
             }
             .print-table tr { page-break-inside: avoid; }
-            /* % 대신 mm 고정으로 인쇄 엔진에서도 6:4가 확실히 보이게 */
-            .print-table tbody tr.print-row-day1 { height: 128mm !important; }
-            .print-table tbody tr.print-row-day2 { height: 78mm !important; }
-            .print-table tbody tr.print-row-day1 td { height: 128mm !important; }
-            .print-table tbody tr.print-row-day2 td { height: 78mm !important; }
+            /* 1일차=내용 높이 / 2일차=남은 공간 흡수 → 공백은 2일차 아래 */
+            .print-table tbody tr.print-row-day1 { height: 1px !important; }
+            .print-table tbody tr.print-row-day1 td { height: auto !important; }
+            .print-table tbody tr.print-row-day2 { height: 100% !important; }
+            .print-table tbody tr.print-row-day2 td { height: 100% !important; }
             .print-col-date {
                 width: 14%; text-align: center; font-weight: 800;
-                vertical-align: middle; background-color: #f8fafc !important; font-size: 19px; line-height: 1.4;
+                vertical-align: middle !important; background-color: #f8fafc !important; font-size: 19px; line-height: 1.4;
             }
-            .print-col-desc { width: 67%; height: 100%; position: relative; padding: 0 !important; }
-            .print-col-meal { width: 19%; text-align: center; vertical-align: middle; }
+            .print-col-desc { width: 67%; }
+            .print-col-meal { width: 19%; text-align: left; }
             .print-day-body {
-                position: absolute; top: 11px; right: 12px; bottom: 10px; left: 12px;
-                display: flex; flex-direction: column;
-                box-sizing: border-box;
+                display: flex; flex-direction: column; align-items: stretch;
+                box-sizing: border-box; height: auto;
             }
             .print-day-body .print-time-flow { flex-shrink: 0; margin-bottom: 6px; }
-            /* 1·2일차 줄간격 동일 비율 (space-evenly 제거 → 항목 수와 무관하게 같은 gap) */
             .print-day-body .print-desc-list {
-                flex: 0 1 auto; justify-content: flex-start;
+                flex: 0 0 auto; justify-content: flex-start;
                 gap: 0.72em; margin: 0;
             }
             .print-row-day1 .print-desc-list,
             .print-row-day2 .print-desc-list {
                 gap: 0.72em;
             }
+            /* 호텔은 일정 바로 아래 밀착 (중간 공백 금지) */
             .print-hotel-block {
-                flex-shrink: 0; margin-top: auto; padding-top: 8px;
+                flex-shrink: 0; margin-top: 0.72em; padding-top: 0;
             }
             .print-day-divider td { border-top: 2.5px solid #1e293b !important; }
             .print-time-flow {
@@ -210,12 +209,12 @@
             .print-desc-list li::before {
                 content: '■'; font-size: 12px; position: absolute; left: 0; top: 6px; color: #004098;
             }
-            .print-hotel-divider { border: 0; border-top: 1.5px dashed #94a3b8; margin: 0 0 5px 0; }
+            .print-hotel-divider { border: 0; border-top: 1.5px dashed #94a3b8; margin: 0 0 6px 0; }
             .print-hotel-info { font-size: 16.5px; color: #0f172a; font-weight: 800; word-break: keep-all; line-height: 1.35; }
             .print-hotel-info i { color: #004098; margin-right: 6px; }
             .print-meal-wrapper {
-                display: flex; flex-direction: column; gap: 16px; justify-content: center;
-                height: 100%; text-align: left; padding-left: 2px;
+                display: flex; flex-direction: column; gap: 0.72em; justify-content: flex-start;
+                height: auto; text-align: left; padding-left: 2px;
             }
             .print-meal-simple {
                 display: flex; align-items: flex-start; line-height: 1.4; font-size: 17px; color: #1e293b; font-weight: 700;
