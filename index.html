@@ -106,9 +106,9 @@
         .esg-stat-label { line-height: 1.25; word-break: keep-all; }
         @media screen { #print-area { display: none !important; } }
         @media print {
-            @page { size: A4 portrait; margin: 12mm 10mm; }
+            @page { size: A4 portrait; margin: 10mm 9mm; }
             html, body { height: auto !important; }
-            body { background-color: #ffffff !important; font-size: 11pt; color: #1e293b !important; }
+            body { background-color: #ffffff !important; font-size: 12pt; color: #1e293b !important; }
             a[href]:after { content: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .print-hidden, .print\:hidden, .no-print,
@@ -118,123 +118,131 @@
                 font-family: 'Noto Sans KR', sans-serif; background: #fff !important;
                 margin: 0 !important; padding: 0 !important;
             }
-            /* 표준 일정표 양식: A4 세로를 꽉 채움 */
+            /* 1박2일·시니어용: 큰 글씨 + A4 세로 꽉 채움 */
             .print-page-container {
                 width: 100%; margin: 0; padding: 0;
-                height: 273mm; /* 297mm - 상하 12mm*2 */
+                height: 277mm; /* 297mm - 상하 10mm*2 */
                 display: flex; flex-direction: column;
                 box-sizing: border-box; overflow: hidden;
             }
             .print-header {
                 display: flex; justify-content: space-between; align-items: flex-end;
-                border-bottom: 2px solid #004098; padding-bottom: 12px; margin-bottom: 16px;
+                border-bottom: 2.5px solid #004098; padding-bottom: 10px; margin-bottom: 12px;
                 flex-shrink: 0;
             }
-            .print-header .logo img { height: 40px; object-fit: contain; }
-            .print-header .doc-info { text-align: right; font-size: 12px; color: #475569; font-weight: 500; line-height: 1.4; }
-            .print-title-section { text-align: center; margin-bottom: 14px; flex-shrink: 0; }
+            .print-header .logo img { height: 42px; object-fit: contain; }
+            .print-header .doc-info { text-align: right; font-size: 13px; color: #475569; font-weight: 600; line-height: 1.45; }
+            .print-title-section { text-align: center; margin-bottom: 12px; flex-shrink: 0; }
             .print-title-section h1 {
-                font-size: 22px; font-weight: 700; color: #0f172a;
+                font-size: 24px; font-weight: 800; color: #0f172a;
                 letter-spacing: -0.5px; margin: 0; line-height: 1.3;
             }
             .print-overview-slim {
                 display: flex; justify-content: space-between; gap: 10px; align-items: center;
-                background-color: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px;
-                padding: 11px 16px; margin-bottom: 14px; font-size: 13px;
+                background-color: #f8fafc !important; border: 1.5px solid #94a3b8; border-radius: 6px;
+                padding: 12px 16px; margin-bottom: 12px; font-size: 14.5px;
                 word-break: keep-all; flex-shrink: 0;
             }
             .print-overview-slim > div { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
-            .print-overview-slim .label { font-weight: 700; color: #004098; white-space: nowrap; flex-shrink: 0; }
-            .print-overview-slim .value { color: #1e293b; line-height: 1.35; }
+            .print-overview-slim .label { font-weight: 800; color: #004098; white-space: nowrap; flex-shrink: 0; }
+            .print-overview-slim .value { color: #1e293b; line-height: 1.4; font-weight: 600; }
             .print-nowrap { white-space: nowrap; }
             .print-table {
                 width: 100%; border-collapse: collapse; margin-bottom: 10px;
-                font-size: 13px; table-layout: fixed; border: 2px solid #1e293b;
+                font-size: 15.5px; table-layout: fixed; border: 2.5px solid #1e293b;
                 flex: 1 1 auto;
             }
             .print-table thead { display: table-header-group; }
             .print-table tbody { height: 100%; }
             .print-table th, .print-table td {
-                border: 1px solid #1e293b; padding: 12px 14px; vertical-align: top;
+                border: 1.5px solid #1e293b; padding: 16px 16px; vertical-align: top;
                 page-break-inside: avoid; word-break: keep-all;
             }
             .print-table th {
-                background-color: #f8fafc !important; color: #1e293b; font-weight: 700;
-                text-align: center; font-size: 13.5px; padding: 10px;
+                background-color: #f8fafc !important; color: #1e293b; font-weight: 800;
+                text-align: center; font-size: 15.5px; padding: 12px;
             }
             .print-table tr { page-break-inside: avoid; }
             .print-table tbody tr { height: 50%; }
             .print-col-date {
-                width: 13%; text-align: center; font-weight: 700;
-                vertical-align: middle; background-color: #f8fafc !important; font-size: 13px; line-height: 1.4;
+                width: 14%; text-align: center; font-weight: 800;
+                vertical-align: middle; background-color: #f8fafc !important; font-size: 16px; line-height: 1.5;
             }
-            .print-col-desc { width: 71%; }
-            .print-col-meal { width: 16%; text-align: center; vertical-align: middle; }
-            .print-day-divider td { border-top: 2px solid #1e293b !important; }
+            .print-col-desc { width: 68%; height: 100%; }
+            .print-col-meal { width: 18%; text-align: center; vertical-align: middle; }
+            .print-day-body {
+                display: flex; flex-direction: column; justify-content: space-between;
+                min-height: 100%; height: 100%; box-sizing: border-box;
+            }
+            .print-day-body .print-desc-list { flex: 1 1 auto; justify-content: space-evenly; }
+            .print-day-divider td { border-top: 2.5px solid #1e293b !important; }
             .print-time-flow {
-                margin-bottom: 6px; font-weight: 500; font-size: 13px; line-height: 1.45;
+                margin-bottom: 10px; font-weight: 600; font-size: 15.5px; line-height: 1.55;
                 word-break: keep-all;
             }
-            .print-time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; }
-            .print-highlight { font-weight: 700; color: #0f172a; }
-            .print-desc-list { list-style: none; margin: 6px 0; padding-left: 5px; font-size: 13px; }
+            .print-time-tag { display: inline-block; color: #004098; font-weight: 800; margin-right: 6px; font-size: 15.5px; }
+            .print-highlight { font-weight: 800; color: #0f172a; }
+            .print-desc-list {
+                list-style: none; margin: 4px 0 0 0; padding-left: 4px; font-size: 15.5px;
+                display: flex; flex-direction: column; gap: 9px;
+            }
             .print-desc-list li {
-                position: relative; padding-left: 14px; margin-bottom: 5px; line-height: 1.5;
-                word-break: keep-all;
+                position: relative; padding-left: 16px; margin-bottom: 0; line-height: 1.55;
+                word-break: keep-all; font-weight: 600;
             }
             .print-desc-list li::before {
-                content: '■'; font-size: 8px; position: absolute; left: 0; top: 5px; color: #004098;
+                content: '■'; font-size: 10px; position: absolute; left: 0; top: 6px; color: #004098;
             }
-            .print-hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 12px 0 8px 0; }
-            .print-hotel-info { font-size: 13px; color: #0f172a; font-weight: 700; word-break: keep-all; }
+            .print-hotel-divider { border: 0; border-top: 1.5px dashed #94a3b8; margin: 14px 0 10px 0; }
+            .print-hotel-info { font-size: 15px; color: #0f172a; font-weight: 800; word-break: keep-all; line-height: 1.5; }
             .print-hotel-info i { color: #004098; margin-right: 6px; }
             .print-meal-wrapper {
-                display: flex; flex-direction: column; gap: 12px; justify-content: center;
+                display: flex; flex-direction: column; gap: 18px; justify-content: center;
                 height: 100%; text-align: left; padding-left: 4px;
             }
             .print-meal-simple {
-                display: flex; align-items: flex-start; line-height: 1.4; font-size: 13px; color: #1e293b;
+                display: flex; align-items: flex-start; line-height: 1.45; font-size: 15px; color: #1e293b; font-weight: 600;
             }
-            .print-meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            .print-meal-simple strong { color: #004098; margin-right: 6px; width: 24px; flex-shrink: 0; font-size: 15.5px; }
             .print-meal-menu { display: flex; flex-direction: column; word-break: keep-all; }
-            .print-meal-sub { display: block; font-size: 12.5px; margin-top: 2px; color: #475569; }
+            .print-meal-sub { display: block; font-size: 14px; margin-top: 2px; color: #475569; }
             .print-remarks {
-                font-size: 11.5px; color: #64748b; text-align: right; font-weight: 500;
-                margin: 0 0 12px 0; line-height: 1.45; flex-shrink: 0;
+                font-size: 12.5px; color: #64748b; text-align: right; font-weight: 600;
+                margin: 0 0 10px 0; line-height: 1.5; flex-shrink: 0;
             }
             .print-contacts { display: none !important; }
             .print-footer-box {
-                margin-top: auto; padding-top: 12px; border-top: 1px solid #e2e8f0;
+                margin-top: auto; padding-top: 12px; border-top: 1.5px solid #e2e8f0;
                 display: flex; justify-content: space-between; align-items: flex-end; flex-shrink: 0;
             }
-            .print-brand-link { font-size: 11px; color: #6c757d; }
+            .print-brand-link { font-size: 12px; color: #6c757d; font-weight: 600; }
             .print-manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
-            .print-manager-info .names { color: #0f172a; font-weight: 700; font-size: 13.5px; line-height: 1.4; }
+            .print-manager-info .names { color: #0f172a; font-weight: 800; font-size: 14.5px; line-height: 1.45; }
             .print-page-2 { page-break-before: always; break-before: page; }
             .print-page-2 .print-pack-grid { flex: 1 1 auto; align-content: start; }
-            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
             .print-pack-card {
-                border: 1.5px solid #1e293b; border-radius: 6px; padding: 18px 20px;
+                border: 1.5px solid #1e293b; border-radius: 6px; padding: 20px 22px;
                 background: #fff !important; page-break-inside: avoid;
             }
-            .print-pack-card h2 { font-size: 15px; font-weight: 800; color: #004098; margin: 0 0 14px 0; }
+            .print-pack-card h2 { font-size: 17px; font-weight: 800; color: #004098; margin: 0 0 16px 0; }
             .print-check-item {
-                display: flex; align-items: flex-start; gap: 8px;
-                font-size: 14px; font-weight: 600; line-height: 1.5; margin-bottom: 10px;
+                display: flex; align-items: flex-start; gap: 10px;
+                font-size: 15.5px; font-weight: 700; line-height: 1.55; margin-bottom: 12px;
             }
             .print-check-box {
-                width: 14px; height: 14px; border: 1.5px solid #004098;
+                width: 16px; height: 16px; border: 1.5px solid #004098;
                 border-radius: 2px; flex-shrink: 0; margin-top: 3px;
             }
             .print-qr-box {
-                display: flex; align-items: center; gap: 20px; padding: 20px 22px;
+                display: flex; align-items: center; gap: 22px; padding: 22px 24px;
                 border: 1.5px solid #1e293b; border-radius: 6px;
                 background: #f8fafc !important; page-break-inside: avoid; margin-top: auto; flex-shrink: 0;
             }
-            .print-qr-box img { width: 36mm; height: 36mm; border: 1px solid #1e293b; background: #fff; flex-shrink: 0; }
-            .print-qr-box strong { color: #004098; font-size: 17px; display: block; margin-bottom: 6px; }
-            .print-qr-box p { font-size: 14px; line-height: 1.55; font-weight: 600; margin: 0 0 6px 0; }
-            .print-qr-url { color: #475569; font-size: 13px; font-weight: 500; }
+            .print-qr-box img { width: 38mm; height: 38mm; border: 1px solid #1e293b; background: #fff; flex-shrink: 0; }
+            .print-qr-box strong { color: #004098; font-size: 18px; display: block; margin-bottom: 6px; }
+            .print-qr-box p { font-size: 15px; line-height: 1.55; font-weight: 700; margin: 0 0 6px 0; }
+            .print-qr-url { color: #475569; font-size: 14px; font-weight: 600; }
         }
     </style>
 </head>
@@ -878,17 +886,21 @@
                     <tr class="print-day-divider">
                         <td class="print-col-date"><strong>1일차</strong><br>4/10 (토)</td>
                         <td class="print-col-desc">
-                            <div class="print-time-flow"><span class="print-time-tag">07:00</span> 태백 출발 (전용버스)</div>
-                            <ul class="print-desc-list">
-                                <li>조식 <span class="print-highlight">예천가든</span></li>
-                                <li><span class="print-highlight">삼천포(사천) 해상케이블카</span></li>
-                                <li>중식 장어구이</li>
-                                <li><span class="print-highlight">이순신대교</span> 경유</li>
-                                <li><span class="print-highlight">여수 야경투어</span> (유람선 또는 버스)</li>
-                                <li>석식 한정식 · 숙소 체크인</li>
-                            </ul>
-                            <hr class="print-hotel-divider">
-                            <div class="print-hotel-info"><i class="fa-solid fa-bed"></i> <strong>호텔명 : 여수노블호텔</strong> · 돌산읍 강남해안로 93 · 061-643-8300</div>
+                            <div class="print-day-body">
+                                <div class="print-time-flow"><span class="print-time-tag">07:00</span> 태백 출발 (전용버스)</div>
+                                <ul class="print-desc-list">
+                                    <li>조식 <span class="print-highlight">예천가든</span></li>
+                                    <li><span class="print-highlight">삼천포(사천) 해상케이블카</span></li>
+                                    <li>중식 <span class="print-highlight">장어구이</span></li>
+                                    <li><span class="print-highlight">이순신대교</span> 경유 · 여수 이동</li>
+                                    <li><span class="print-highlight">여수 야경투어</span> (유람선 또는 버스)</li>
+                                    <li>석식 <span class="print-highlight">한정식</span> · 숙소 체크인</li>
+                                </ul>
+                                <div>
+                                    <hr class="print-hotel-divider">
+                                    <div class="print-hotel-info"><i class="fa-solid fa-bed"></i> <strong>호텔명 : 여수노블호텔</strong><br>돌산읍 강남해안로 93 · 061-643-8300</div>
+                                </div>
+                            </div>
                         </td>
                         <td class="print-col-meal">
                             <div class="print-meal-wrapper">
@@ -901,15 +913,17 @@
                     <tr class="print-day-divider">
                         <td class="print-col-date"><strong>2일차</strong><br>4/11 (일)</td>
                         <td class="print-col-desc">
-                            <ul class="print-desc-list">
-                                <li>조식 해장국 · 갈치조림 후 체크아웃</li>
-                                <li><span class="print-highlight">오동도</span> 투어</li>
-                                <li><span class="print-highlight">순천 정원박람회</span> (순천만국가정원)</li>
-                                <li>중식 꼬막정식</li>
-                                <li>태백으로 이동</li>
-                                <li>석식 안동간고등어 · 안동찜닭</li>
-                                <li>태백 도착 후 해산</li>
-                            </ul>
+                            <div class="print-day-body">
+                                <ul class="print-desc-list">
+                                    <li>조식 <span class="print-highlight">해장국 · 갈치조림</span> 후 체크아웃</li>
+                                    <li><span class="print-highlight">오동도</span> 투어</li>
+                                    <li><span class="print-highlight">순천 정원박람회</span> (순천만국가정원)</li>
+                                    <li>중식 <span class="print-highlight">꼬막정식</span></li>
+                                    <li>전용버스로 <span class="print-highlight">태백</span> 이동</li>
+                                    <li>석식 <span class="print-highlight">안동간고등어 · 안동찜닭</span></li>
+                                    <li>태백 도착 후 해산</li>
+                                </ul>
+                            </div>
                         </td>
                         <td class="print-col-meal">
                             <div class="print-meal-wrapper">
