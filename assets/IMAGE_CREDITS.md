@@ -2,12 +2,11 @@
 
 | File | Source | License / Note |
 |------|--------|----------------|
-| hero.jpg | [Commons: Expo 2012 Yeosu panoramic view](https://commons.wikimedia.org/wiki/File:Expo_2012_Yeosu_panoramic_view.jpg) | Wikimedia Commons |
-| og-thumb.jpg | [Commons: 이순신 대교](https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%88%9C%EC%8B%A0_%EB%8C%80%EA%B5%90.jpg) | Wikimedia Commons |
-| day1-cablecar.jpg | [Commons: Changsun Sachunpo Bridge2](https://commons.wikimedia.org/wiki/File:Changsun_Sachunpo_Bridge2.JPG) | Wikimedia (삼천포·사천 인근 해상 경관) |
-| day1-bridge.jpg | [Commons: 이순신 대교](https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%88%9C%EC%8B%A0_%EB%8C%80%EA%B5%90.jpg) | Wikimedia Commons |
-| day1-yeosu-night.jpg | [Commons: Yeosu by night 3](https://commons.wikimedia.org/wiki/File:Yeosu_by_night_3.jpg) | Wikimedia Commons |
-| day2-odongdo.jpg | [Commons: Yeosu Odongdo 20180929 001](https://commons.wikimedia.org/wiki/File:Yeosu_Odongdo_20180929_001.jpg) | Wikimedia Commons |
-| day2-suncheon.jpg | [Commons: Panorama of International Garden Exposition Suncheon Bay Korea 2013](https://commons.wikimedia.org/wiki/File:Panorama_of_International_Garden_Exposition_Suncheon_Bay_Korea_2013.jpg) | Wikimedia Commons |
-| hotel.jpg | [Commons: Dolsan Bridge seen from Dolsan Park, Yeosu](https://commons.wikimedia.org/wiki/File:Dolsan_Bridge_seen_from_Dolsan_Park,_Yeosu.jpg) | Wikimedia (돌산해안 인근 전경 · 호텔 외관 아님) |
+| hero.jpg | [Commons: Hill of Wind in Geoje-si, S.Korea overlooking South Sea](https://commons.wikimedia.org/wiki/File:Hill_of_Wind_in_Geoje-si,_S.Korea_overlooking_South_Sea..jpg) | Wikimedia Commons |
+| og-thumb.jpg | [Commons: Aerial View of Oedo](https://commons.wikimedia.org/wiki/File:Aerial_View_of_Oedo.jpg) | Wikimedia Commons |
+| day1-garden.jpg | [한국관광공사: 거제식물원](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=86fbf2fb-2f60-4ad7-bd70-31edc0cc8cb7) | ⓒKorea Tourism Organization |
+| day1-oedo.jpg | [Commons: Botanical garden at Oedo](https://commons.wikimedia.org/wiki/File:Botanical_garden_at_Oedo.jpg) | Wikimedia Commons |
+| day2-cablecar.jpg | [Commons: Samcheonpo Bridge (11)](https://commons.wikimedia.org/wiki/File:Samcheonpo_Bridge_(11)_(12362358493).jpg) | Wikimedia (사천 해상케이블카가 지나는 창선·삼천포 해상 경관) |
+| day2-cruise.jpg | [한국관광공사: 삼천포유람선](https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=b3edb0dd-6ed6-480f-9f06-5ac0b8ef5748) | ⓒKorea Tourism Organization |
+| hotel.jpg | [Commons: Geoje Coast](https://commons.wikimedia.org/wiki/File:Geoje_Coast.JPG) | Wikimedia (거제 해안 인근 전경 · 호텔 외관 아님) |
 | guidebook-qr.png | Generated locally | Tourmaker |
