@@ -121,7 +121,7 @@
             /* print-layout-v20261218e · 줄간격 동일 + 1일차 내용밀착, 남는 공백은 2일차 하단 */
             .print-page-container {
                 width: 100%; margin: 0; padding: 0;
-                height: 277mm;
+                height: 272mm;
                 display: flex; flex-direction: column;
                 box-sizing: border-box; overflow: hidden;
             }
@@ -234,8 +234,9 @@
             .print-brand-link { font-size: 12px; color: #6c757d; font-weight: 600; }
             .print-manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
             .print-manager-info .names { color: #0f172a; font-weight: 800; font-size: 14.5px; line-height: 1.45; }
-            .print-page-2 { page-break-before: always; break-before: page; }
-            .print-page-2 .print-pack-grid { flex: 1 1 auto; align-content: start; }
+            .print-page-container { page-break-after: always; break-after: page; }
+            .print-page-2 { page-break-before: auto; break-before: auto; }
+            .print-page-2 .print-pack-grid { flex: 1 1 auto; align-content: stretch; grid-template-rows: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
             .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
             .print-pack-card {
                 border: 1.5px solid #1e293b; border-radius: 6px; padding: 20px 22px;
@@ -259,6 +260,9 @@
             .print-qr-box strong { color: #004098; font-size: 18px; display: block; margin-bottom: 6px; }
             .print-qr-box p { font-size: 15px; line-height: 1.55; font-weight: 700; margin: 0 0 6px 0; }
             .print-qr-url { color: #475569; font-size: 14px; font-weight: 600; }
+            .print-checkin-box { border: 1.5px solid #1e293b; border-radius: 6px; padding: 14px 16px; margin: 0 0 14px; }
+            .print-checkin-box h2 { font-size: 17px; font-weight: 800; color: #004098; margin: 0 0 8px; }
+            .print-checkin-box p { font-size: 14.5px; line-height: 1.5; margin: 0 0 4px; font-weight: 700; }
         }
     </style>
 </head>
@@ -950,7 +954,7 @@
             <div class="print-footer-box">
                 <div class="print-brand-link">[System Powered by TOURMAKER]</div>
                 <div class="print-manager-info">
-                    <div class="names">담당자 : 정두영 010-3841-1361 · 이재명 010-9443-7881 · 조혁 010-4249-4026</div>
+                    <div class="names">담당자 : 정두영 010-3841-1361<br>대표 : 이재명 010-9443-7881<br>조혁 010-4249-4026</div>
                 </div>
             </div>
         </div>
@@ -972,19 +976,32 @@
                 <div class="print-pack-card">
                     <h2>필수 준비물</h2>
                     <div class="print-check-item"><span class="print-check-box"></span>편한 걷기 신발</div>
-                    <div class="print-check-item"><span class="print-check-box"></span>얇은 겉옷 (봄 일교차)</div>
                     <div class="print-check-item"><span class="print-check-box"></span>개인 상비약·멀미약</div>
                     <div class="print-check-item"><span class="print-check-box"></span>세면도구 (칫솔, 치약 등)</div>
-                    <div class="print-check-item"><span class="print-check-box"></span>작은 우산 또는 우비</div>
                 </div>
                 <div class="print-pack-card">
-                    <h2>있으면 편한 준비물</h2>
+                    <h2>의류·날씨</h2>
+                    <div class="print-check-item"><span class="print-check-box"></span>얇은 겉옷 (봄 일교차)</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>작은 우산 또는 우비</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>여분 양말·속옷</div>
+                </div>
+                <div class="print-pack-card">
+                    <h2>전자기기·개인</h2>
                     <div class="print-check-item"><span class="print-check-box"></span>핸드폰 충전기 및 보조배터리</div>
                     <div class="print-check-item"><span class="print-check-box"></span>개인 용돈 및 카드</div>
-                    <div class="print-check-item"><span class="print-check-box"></span>여분 양말·속옷</div>
-                    <div class="print-check-item"><span class="print-check-box"></span>모자·선글라스</div>
                     <div class="print-check-item"><span class="print-check-box"></span>개인 텀블러</div>
                 </div>
+                <div class="print-pack-card">
+                    <h2>이번 일정</h2>
+                    <div class="print-check-item"><span class="print-check-box"></span>모자·선글라스</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>외도·유람선용 겉옷</div>
+                    <div class="print-check-item"><span class="print-check-box"></span>담당자 연락처 저장</div>
+                </div>
+            </div>
+            <div class="print-checkin-box">
+                <h2>차량 탑승 · 보조배터리</h2>
+                <p>1일차 태백 06:00 전용버스 출발. 좌석은 현장 안내이며, 일행과 함께 앉고 싶으면 기사님·인솔자에게 말씀해 주세요.</p>
+                <p>보조배터리·전자담배는 직접 휴대하고, 버스 선반·트렁크에만 두지 마세요. 도로·기상 사정에 따라 달라질 수 있습니다.</p>
             </div>
             <div class="print-qr-box">
                 <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR코드" width="128" height="128">
@@ -997,7 +1014,7 @@
             <div class="print-footer-box">
                 <div class="print-brand-link">[System Powered by TOURMAKER]</div>
                 <div class="print-manager-info">
-                    <div class="names">담당자 : 정두영 010-3841-1361 · 이재명 010-9443-7881 · 조혁 010-4249-4026</div>
+                    <div class="names">담당자 : 정두영 010-3841-1361<br>대표 : 이재명 010-9443-7881<br>조혁 010-4249-4026</div>
                 </div>
             </div>
         </div>
@@ -1968,5 +1985,82 @@ let mapInited = false;
 
 </script>
 
+<script>
+(function applyLocalGuidePrivacy() {
+    function guidebookToday() {
+        if (typeof getGuidebookToday === "function") return getGuidebookToday();
+        var q = new URLSearchParams(location.search).get("test_date");
+        if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+        if (typeof TEST_DATE === "string" && TEST_DATE) return TEST_DATE;
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+    }
+    function placeholder(text) {
+        var t = String(text || "").replace(/\s+/g, " ").trim();
+        if (!t) return true;
+        if (/\d{2,}/.test(t)) return false;
+        return /미정|추후|별도 안내|해당 없음/.test(t);
+    }
+    function maskElement(el) {
+        var links = [];
+        if (el.matches && el.matches("a[href]")) links.push(el);
+        el.querySelectorAll("a[href]").forEach(function(a) { links.push(a); });
+        links.forEach(function(a) {
+            var href = a.getAttribute("href") || "";
+            if (/^(tel|sms):/i.test(href)) {
+                a.removeAttribute("href");
+                a.removeAttribute("onclick");
+            }
+        });
+        el.textContent = "****";
+        el.removeAttribute("data-tm-local-phone");
+        el.removeAttribute("data-tm-local-name");
+        el.removeAttribute("title");
+        el.removeAttribute("aria-label");
+    }
+    function run() {
+        var end = (typeof EVENT_END === "string" && EVENT_END) ? EVENT_END : "";
+        if (!end || guidebookToday() <= end) return;
+        var secrets = [];
+        document.querySelectorAll("[data-tm-local-guide]").forEach(function(el) {
+            var phone = el.getAttribute("data-tm-local-phone") || "";
+            var name = el.getAttribute("data-tm-local-name") || "";
+            var href = el.getAttribute("href") || "";
+            var text = el.textContent || "";
+            if (phone) secrets.push(phone);
+            if (name) secrets.push(name);
+            var hasSecret = !!(phone || name || /(?:tel|sms):/i.test(href) || /\d{3,}/.test(text + " " + href));
+            if (!hasSecret && placeholder(text)) return;
+            maskElement(el);
+        });
+        if (!secrets.length) return;
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+            var value = node.nodeValue || "";
+            var next = value;
+            secrets.forEach(function(secret) {
+                if (!secret || secret.length < 2) return;
+                next = next.split(secret).join("****");
+                var digits = secret.replace(/\D/g, "");
+                if (digits.length >= 8) next = next.split(digits).join("****");
+            });
+            if (next !== value) node.nodeValue = next;
+        }
+        document.querySelectorAll("a[href]").forEach(function(a) {
+            var href = a.getAttribute("href") || "";
+            secrets.forEach(function(secret) {
+                var digits = String(secret).replace(/\D/g, "");
+                if (digits.length >= 8 && href.replace(/\D/g, "").indexOf(digits) !== -1) {
+                    a.removeAttribute("href");
+                }
+            });
+        });
+    }
+    window.applyLocalGuidePrivacy = run;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    else run();
+})();
+
+</script>
 </body>
 </html>
